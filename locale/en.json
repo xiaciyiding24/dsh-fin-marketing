@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Finance marketing materials pipeline",
+    "description": "Collects, archives, analyzes and delivers marketing materials from 95 built-in Chinese financial institutions (public funds, wealth-management subsidiaries, banks, insurers, broker asset managers, investor-education platforms, financial media, regulators and distribution platforms): automatic classification by material type, form and channel, dual deduplication, illustrated Word analysis reports, CSV + zip deliverables, and knowledge-base sync to local (Markdown/Obsidian/JSON/CSV) or network targets (ima, dify, notion, yuque, siyuan, flomo). Exposes 15 mcp__finmark__* tools to DSH; start with mcp__finmark__check_environment. Requires local Python 3.9+ and pip install requests PyYAML matplotlib python-docx Pillow — tools whose dependencies are missing return a readable install hint instead of failing the whole server, and analyze/export/knowledge-base tools run on the standard library alone. Collection visits the public internet (institution websites, RSS feeds and optionally a search engine) with a per-domain minimum interval of 2 seconds by default, so those sites see your fetch requests; network knowledge-base targets may upload rendered material cards using credentials read from environment variables. All data is stored under ~/.finmark (override with FINMARK_OUT or the out parameter), never inside the plugin package. Disabling the plugin removes its tools and guide without deleting collected data.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "金融营销素材流水线",
+    "description": "面向 95 家内置中国金融机构（公募基金、理财子、银行、保险、券商资管、投教平台、财经媒体、监管机构、代销平台）的营销素材采集、归档、分析与交付：按素材类型×形式×渠道自动归类、URL 指纹与内容哈希双重去重、图文 Word 分析报告、CSV+zip 交付包，并支持同步到本地知识库（Markdown/Obsidian/JSON/CSV）或联网目标（ima、dify、notion、yuque、siyuan、flomo）。提供 15 个 mcp__finmark__* 工具，建议先调用 mcp__finmark__check_environment 自检。需要本机 Python 3.9+ 并 pip install requests PyYAML matplotlib python-docx Pillow；缺依赖的工具会返回可读的安装提示而不中断服务，分析/导出/知识库类工具仅用标准库即可运行。采集会访问互联网（机构官网、RSS 与可选搜索引擎，默认单域最小间隔 2 秒），相应站点会看到你的抓取请求；联网知识库目标可能使用环境变量中的凭证上传渲染后的素材卡。所有数据存放在 ~/.finmark（可用 FINMARK_OUT 或参数 out 覆盖），绝不写入插件包目录。停用插件会移除工具与指南，不删除已采集的数据。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

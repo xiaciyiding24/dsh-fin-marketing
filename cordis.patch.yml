@@ -1,0 +1,55 @@
+# dsh-fin-marketing bundle patch layer.
+#
+# Two rows make up the DSH plugin:
+#   1. dsh-fin-marketing-mcp   - the in-box MCP client bridge launches the
+#      packaged Python stdio server through scripts/dsh_mcp_launcher.cjs.
+#   2. dsh-fin-marketing-guide - the in-box skill-filesystem provider exposes
+#      the bundled DSH usage guide in skill/fin-marketing.
+#
+# Paths are resolved from the installed package (Loader baseUrl), never from
+# the current working directory. Set FINMARK_PYTHON before starting DSH when
+# Python 3.9+ is not on PATH. Collected data lives under ~/.finmark (override
+# with FINMARK_OUT); the package directory is never written at runtime. The
+# optional IMA_*/DIFY_*/NOTION_*/YUQUE_*/SIYUAN_*/FLOMO_* credentials enable
+# network knowledge-base sync targets.
+
+- insert:
+    - id: dsh-fin-marketing-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: finmark
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-fin-marketing/package.json')), 'scripts', 'dsh_mcp_launcher.cjs')
+        cwd: !!js process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-fin-marketing/package.json'))
+        toolCallTimeoutMs: 600000
+        startupTimeoutMs: 30000
+        closeTimeoutMs: 5000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+          FINMARK_PYTHON: !!js process.env.FINMARK_PYTHON || ''
+          FINMARK_OUT: !!js process.env.FINMARK_OUT || ''
+          IMA_OPENAPI_CLIENTID: !!js process.env.IMA_OPENAPI_CLIENTID || ''
+          IMA_OPENAPI_APIKEY: !!js process.env.IMA_OPENAPI_APIKEY || ''
+          DIFY_API_KEY: !!js process.env.DIFY_API_KEY || ''
+          NOTION_TOKEN: !!js process.env.NOTION_TOKEN || ''
+          YUQUE_TOKEN: !!js process.env.YUQUE_TOKEN || ''
+          SIYUAN_TOKEN: !!js process.env.SIYUAN_TOKEN || ''
+          FLOMO_WEBHOOK: !!js process.env.FLOMO_WEBHOOK || ''
+
+    - id: dsh-fin-marketing-guide
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: dsh-fin-marketing-plugin
+        includeDefaultRoots: false
+        watch: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-fin-marketing/package.json')), 'skill')

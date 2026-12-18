@@ -1,0 +1,49 @@
+{
+  "name": "dsh-fin-marketing",
+  "version": "1.0.0",
+  "description": "Finance marketing materials pipeline for DeepSeek Harness: collect, archive, analyze and deliver marketing collateral from 95 built-in Chinese financial institutions, with 15 MCP tools.",
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon.svg": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "scripts",
+    "finmark",
+    "config",
+    "skill",
+    "README.md",
+    "LICENSE",
+    "requirements.txt"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-market",
+    "mcp",
+    "finance",
+    "marketing",
+    "collector",
+    "knowledge-base",
+    "金融营销",
+    "素材采集",
+    "公募基金",
+    "理财子",
+    "知识库同步"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
