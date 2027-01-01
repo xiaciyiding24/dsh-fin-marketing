@@ -1,5 +1,10 @@
 # dsh-fin-marketing
 
+**Project links / 项目入口**: [Star this repository / 点 Star](https://github.com/xiaciyiding24/dsh-fin-marketing/stargazers) · [Download source ZIP / 下载源码 ZIP](https://github.com/xiaciyiding24/dsh-fin-marketing/archive/refs/heads/main.zip)
+
+> This is a source archive, not a prebuilt plugin package. Use the DSH marketplace installation instructions below. / 此链接为源码归档，不是预构建插件包；安装请按下文 DSH 插件市场说明操作。
+
+
 > 金融营销素材流水线：采集 → 归档 → 分析 → 交付，DeepSeek Harness（dsh-market）专用打包版。
 > Finance marketing materials pipeline for DeepSeek Harness (dsh-market): collect → archive → analyze → deliver.
 
